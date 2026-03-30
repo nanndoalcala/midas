@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIDAS | Web Development & Digital Marketing — Albuquerque, NM</title>
+  <meta name="description" content="Midas Web Development — premium websites, SEO, and digital marketing for Albuquerque businesses. Everything we touch turns to gold." />
+  <meta name="keywords" content="web development Albuquerque, website design NM, SEO Albuquerque, Google Business Profile optimization, digital marketing New Mexico" />
+  <link rel="canonical" href="https://midasnm.site" />
+  <meta property="og:title" content="MIDAS | Web Development & Digital Marketing" />
+  <meta property="og:description" content="Premium websites, SEO, and digital marketing for Albuquerque businesses." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://midasnm.site" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #C6993E;
+      --gold-light: #E8C872;
+      --gold-dark: #8B6914;
+      --gold-pale: #F5E6C0;
+      --black: #0A0A0A;
+      --black-warm: #111111;
+      --charcoal: #1A1A1A;
+      --gray-dark: #2A2A2A;
+      --gray: #888888;
+      --white: #F5F0E8;
+      --white-pure: #FFFFFF;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Outfit', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.25rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(10,10,10,0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(198,153,62,0.08);
+      transition: all 0.4s ease;
+    }
+    nav.scrolled { padding: 0.75rem 3rem; background: rgba(10,10,10,0.92); }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--white); font-weight: 400; letter-spacing: 0.15em; font-size: 0.65em; display: block; margin-top: -2px; }
+
+    .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: transparent !important;
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: 0.6rem 1.5rem !important;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.15em !important;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease !important;
+    }
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--black) !important;
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none; cursor: pointer; flex-direction: column;
+      gap: 5px; z-index: 1001; background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--gold); transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(198,153,62,0.06) 0%, transparent 70%),
+        radial-gradient(circle at 20% 80%, rgba(198,153,62,0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(198,153,62,0.03) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid rgba(198,153,62,0.2);
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+    .hero h1 .gold { color: var(--gold); }
+
+    .hero-sub {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gray);
+      max-width: 550px;
+      line-height: 1.5;
+      margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 1rem 2.5rem;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(198,153,62,0.3); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 1rem 2.5rem;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--gray); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 1.2s;
+    }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease infinite; }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 7rem 2rem; position: relative; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--black-warm); }
+    #services::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(198,153,62,0.2), transparent);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(255,255,255,0.04);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--gold-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover { border-color: rgba(198,153,62,0.15); transform: translateY(-4px); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid rgba(198,153,62,0.15);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── WORK / PORTFOLIO ── */
+    #work { background: var(--black); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .work-card {
+      position: relative;
+      background: var(--charcoal);
+      border: 1px solid rgba(255,255,255,0.04);
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .work-card:hover { border-color: rgba(198,153,62,0.15); transform: translateY(-4px); }
+
+    .work-preview {
+      height: 220px;
+      background: var(--gray-dark);
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .work-preview-pattern {
+      position: absolute; inset: 0;
+      opacity: 0.15;
+    }
+    .work-preview-label {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      z-index: 1;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .work-info { padding: 1.75rem; }
+    .work-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.35rem;
+    }
+    .work-info p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .work-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .work-tags span {
+      padding: 0.25rem 0.6rem;
+      border: 1px solid rgba(198,153,62,0.12);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    /* ── PROCESS ── */
+    #process { background: var(--black-warm); }
+    #process::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(198,153,62,0.2), transparent);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      counter-reset: step;
+    }
+
+    .process-step {
+      counter-increment: step;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+    .process-step::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: rgba(198,153,62,0.1);
+      line-height: 1;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .process-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .process-step p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── PRICING ── */
+    #pricing { background: var(--black); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pricing-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(255,255,255,0.04);
+      padding: 2.5rem;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+    .pricing-card.featured {
+      border-color: rgba(198,153,62,0.3);
+      background: linear-gradient(165deg, var(--charcoal) 0%, rgba(198,153,62,0.05) 100%);
+    }
+    .pricing-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute; top: 0; right: 2rem;
+      padding: 0.35rem 0.75rem;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+    }
+    .pricing-card:hover { transform: translateY(-4px); border-color: rgba(198,153,62,0.2); }
+
+    .pricing-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .pricing-card .price-desc {
+      font-size: 0.85rem; color: var(--gray);
+      font-weight: 300; margin-bottom: 1.5rem;
+    }
+    .pricing-card .price {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .pricing-card .price small {
+      font-size: 0.5em;
+      color: var(--gray);
+      font-weight: 400;
+    }
+    .pricing-card .price-note {
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-bottom: 1.75rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .pricing-features li {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--white);
+    }
+    .pricing-features li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.6rem;
+      margin-top: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .pricing-card .btn-primary,
+    .pricing-card .btn-outline {
+      width: 100%;
+      justify-content: center;
+      padding: 0.85rem 2rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--black-warm);
+      position: relative;
+    }
+    #contact::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(198,153,62,0.2), transparent);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      font-size: 1rem;
+      color: var(--gray);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .contact-detail {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(198,153,62,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-detail span {
+      font-size: 0.9rem;
+      color: var(--white);
+      font-weight: 400;
+    }
+    .contact-detail small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .contact-form {
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--charcoal);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--white);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s ease;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: var(--charcoal); color: var(--white); }
+
+    .contact-form .btn-primary {
+      margin-top: 0.5rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 2rem 2rem;
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--gray);
+      font-weight: 300;
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.scrolled { padding: 0.75rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: rgba(10,10,10,0.97);
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        z-index: 999;
+      }
+      .nav-links.open a { font-size: 1.1rem; color: var(--white); }
+      .hamburger { display: flex; }
+
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+
+      section { padding: 5rem 1.25rem; }
+      .services-grid, .work-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+      .hero-sub { font-size: 1rem; }
+      .hero-ctas { flex-direction: column; width: 100%; padding: 0 1rem; }
+      .hero-ctas a { width: 100%; text-align: center; justify-content: center; }
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">MIDAS<span>Web Development</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact" class="nav-cta">Get a Quote</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-badge">Albuquerque, New Mexico</div>
+    <h1>Everything<br/>We Touch<br/>Turns to <span class="gold">Gold</span></h1>
+    <p class="hero-sub">Premium websites, SEO, and digital marketing that transform local businesses into online powerhouses.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Start Your Project →</a>
+      <a href="#work" class="btn-outline">View Our Work</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title">Services Built for<br/>Business Growth</h2>
+        <p class="section-desc">From a polished web presence to dominating local search, we provide everything your Albuquerque business needs to thrive online.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>Website Design & Development</h3>
+          <p>Custom-built, fast-loading websites designed to convert visitors into customers. Clean code, mobile-first, and tailored to your brand.</p>
+          <span class="service-tag">From $350</span>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+          <h3>SEO & Local Search</h3>
+          <p>Rank higher on Google for the searches that matter most. Keyword-targeted landing pages, technical SEO, and ongoing optimization to drive organic leads.</p>
+          <span class="service-tag">Monthly Plans</span>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Google Business Profile</h3>
+          <p>Full optimization of your GBP listing — photos, reviews strategy, posts, categories, and service area targeting to dominate the local map pack.</p>
+          <span class="service-tag">GBP Management</span>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h3>Content & Landing Pages</h3>
+          <p>SEO-focused landing pages targeting specific ZIP codes, services, and neighborhoods. Built to capture local search traffic and generate leads.</p>
+          <span class="service-tag">Per Page Pricing</span>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Website Maintenance</h3>
+          <p>Keep your site fast, secure, and updated. Monthly retainers cover content changes, performance monitoring, and continuous improvements.</p>
+          <span class="service-tag">Retainer</span>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Digital Marketing</h3>
+          <p>Social media management, ad campaigns, and digital strategy to grow your brand's online reach and keep customers coming back.</p>
+          <span class="service-tag">Custom Packages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WORK ── -->
+  <section id="work">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-label">Our Work</span>
+        <h2 class="section-title">Recent Projects</h2>
+        <p class="section-desc">Real results for real businesses across Albuquerque. Every project built from scratch to match the client's brand and goals.</p>
+      </div>
+      <div class="work-grid">
+        <div class="work-card reveal">
+          <div class="work-preview" style="background: linear-gradient(135deg, #1a1a2e 0%, #2a1a1a 100%);">
+            <span class="work-preview-label">Hollywood<br/>Roofing</span>
+          </div>
+          <div class="work-info">
+            <h3>Hollywood Roofing LLC</h3>
+            <p>Full website build with contact forms, photo gallery, and ZIP code-targeted SEO landing pages. Plus ongoing GBP optimization.</p>
+            <div class="work-tags">
+              <span>Website</span><span>SEO</span><span>GBP</span><span>Landing Pages</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROCESS ── -->
+  <section id="process">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title">From Concept to Launch</h2>
+        <p class="section-desc">A clear, efficient process designed to get your business online and generating leads as quickly as possible.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <h3>Discovery</h3>
+          <p>We learn your business, competitors, and goals. You tell us what you need — we figure out how to make it happen.</p>
+        </div>
+        <div class="process-step reveal">
+          <h3>Design & Build</h3>
+          <p>We build your site from scratch. No templates, no bloated page builders. Fast, clean, and designed to convert.</p>
+        </div>
+        <div class="process-step reveal">
+          <h3>Optimize</h3>
+          <p>SEO, Google Business Profile, and performance tuning. We make sure people actually find you.</p>
+        </div>
+        <div class="process-step reveal">
+          <h3>Launch & Grow</h3>
+          <p>Your site goes live and we keep improving it. Monthly retainers keep your online presence sharp and growing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING ── -->
+  <section id="pricing">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-label">Investment</span>
+        <h2 class="section-title">Transparent Pricing</h2>
+        <p class="section-desc">No hidden fees. No surprise invoices. Just honest pricing for quality work that actually moves the needle.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <h3>Starter</h3>
+          <p class="price-desc">For businesses that need a clean online presence fast.</p>
+          <div class="price">$350<small> one-time</small></div>
+          <p class="price-note">Perfect first site</p>
+          <ul class="pricing-features">
+            <li>Custom single-page website</li>
+            <li>Mobile-responsive design</li>
+            <li>Contact form integration</li>
+            <li>Basic on-page SEO</li>
+            <li>GitHub Pages or Netlify hosting setup</li>
+          </ul>
+          <a href="#contact" class="btn-outline">Get Started</a>
+        </div>
+        <div class="pricing-card featured reveal">
+          <h3>Growth</h3>
+          <p class="price-desc">For businesses ready to dominate local search.</p>
+          <div class="price">$550<small> + retainer</small></div>
+          <p class="price-note">Most popular package</p>
+          <ul class="pricing-features">
+            <li>Multi-page custom website</li>
+            <li>SEO-targeted landing pages</li>
+            <li>Google Business Profile setup & optimization</li>
+            <li>Contact form + lead capture</li>
+            <li>Monthly maintenance & updates</li>
+            <li>Performance monitoring</li>
+          </ul>
+          <a href="#contact" class="btn-primary">Get Started</a>
+        </div>
+        <div class="pricing-card reveal">
+          <h3>Premium</h3>
+          <p class="price-desc">Full digital presence management.</p>
+          <div class="price">Custom</div>
+          <p class="price-note">Tailored to your needs</p>
+          <ul class="pricing-features">
+            <li>Everything in Growth</li>
+            <li>Full-stack web application</li>
+            <li>Admin dashboards & databases</li>
+            <li>Social media management</li>
+            <li>Ongoing SEO campaigns</li>
+            <li>Priority support & consulting</li>
+          </ul>
+          <a href="#contact" class="btn-outline">Let's Talk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-layout">
+        <div class="contact-info reveal">
+          <span class="section-label">Get In Touch</span>
+          <h2>Let's Turn Your<br/>Vision Into <span style="color:var(--gold)">Gold</span></h2>
+          <p>Ready to upgrade your online presence? Drop us a message and we'll get back to you within 24 hours with a game plan.</p>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span><small>Location</small>Albuquerque, NM</span>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <span><small>Email</small>fernandresalcala@gmail.com</span>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <span><small>Response Time</small>Within 24 Hours</span>
+          </div>
+        </div>
+        <div class="contact-form reveal" style="display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--charcoal);border:1px solid rgba(255,255,255,0.04);padding:3rem;text-align:center;">
+          <div style="width:64px;height:64px;border:1px solid rgba(198,153,62,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;color:var(--gold);">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--white);margin-bottom:0.5rem;">Send Us an Email</h3>
+          <p style="font-size:0.9rem;color:var(--gray);font-weight:300;line-height:1.7;margin-bottom:2rem;max-width:380px;">Tell us about your business and what you're looking for. We'll respond within 24 hours with a plan tailored to your needs.</p>
+          <a href="mailto:fernandresalcala@gmail.com?subject=Project%20Inquiry%20-%20Midas%20Web%20Development" class="btn-primary" style="text-decoration:none;">Email Us →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">MIDAS</div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2025 Midas Web Development. Albuquerque, NM.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
